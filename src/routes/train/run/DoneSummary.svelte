@@ -66,9 +66,9 @@
 			{#each summary.list as item (item.workoutId)}
 				<li class="flex items-baseline justify-between gap-3 px-4 py-3">
 					<span class="min-w-0 truncate font-semibold">{item.name}</span>
-					<span class="text-base-content/70 shrink-0 text-sm tabular-nums"
-						>{summaryLine(item, summary.startedAt)}</span
-					>
+					<span class="text-base-content/70 shrink-0 text-sm tabular-nums">
+						{summaryLine(item, summary.startedAt)}
+					</span>
 				</li>
 			{/each}
 		</ul>
@@ -82,6 +82,8 @@
 >
 	<button
 		class="btn btn-primary btn-lg mx-auto flex h-14 w-full max-w-lg rounded-2xl"
-		onclick={() => goto('/')}>Done</button
+		onclick={() => goto('/')}
 	>
+		Done
+	</button>
 </div>

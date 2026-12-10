@@ -187,8 +187,10 @@
 				<span
 					class="text-success-strong text-sm font-semibold whitespace-nowrap"
 					in:fade={{ duration: 200 }}
-					out:fade={{ duration: 150 }}>✓ Saved</span
+					out:fade={{ duration: 150 }}
 				>
+					✓ Saved
+				</span>
 			{/if}
 		</div>
 		<div class="bg-base-200 flex items-center justify-between gap-4 rounded-2xl px-4 py-4">
@@ -203,8 +205,10 @@
 						onclick={() => {
 							draft.theme = value;
 							autoSave();
-						}}>{label}</button
+						}}
 					>
+						{label}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -225,8 +229,10 @@
 						onclick={() => {
 							draft.weightUnit = value;
 							autoSave();
-						}}>{value === 'lbs' ? 'lb' : value}</button
+						}}
 					>
+						{value === 'lbs' ? 'lb' : value}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -243,8 +249,10 @@
 						onclick={() => {
 							draft.distanceUnit = value;
 							autoSave();
-						}}>{value}</button
+						}}
 					>
+						{value}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -288,12 +296,12 @@
 							}}
 						>
 							<span class="flex items-baseline justify-between gap-3">
-								<span class="text-sm font-medium" class:text-primary-strong={active}
-									>{goal.label}</span
-								>
-								<span class="text-primary-strong text-sm font-semibold tabular-nums"
-									>{goal.range}</span
-								>
+								<span class="text-sm font-medium" class:text-primary-strong={active}>
+									{goal.label}
+								</span>
+								<span class="text-primary-strong text-sm font-semibold tabular-nums">
+									{goal.range}
+								</span>
 							</span>
 							<span class="text-base-content/65 text-xs">{goal.blurb}</span>
 						</button>
@@ -350,8 +358,10 @@
 						onclick={() => {
 							draft.weekStart = value;
 							autoSave();
-						}}>{label}</button
+						}}
 					>
+						{label}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -391,8 +401,10 @@
 						onclick={() => {
 							draft.weeklyGoal = n;
 							autoSave();
-						}}>{n}</button
+						}}
 					>
+						{n}
+					</button>
 				{/each}
 			</div>
 		</div>

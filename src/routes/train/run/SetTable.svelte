@@ -110,8 +110,9 @@
 	{#if own?.trim()}
 		<span
 			class="text-base-content/80 -mt-2 line-clamp-2 pb-2.5 pl-9 text-left text-sm leading-snug break-words"
-			>{own.trim()}</span
 		>
+			{own.trim()}
+		</span>
 	{/if}
 {/snippet}
 
@@ -161,12 +162,12 @@
 						<div class="{COLUMNS} h-14">
 							<span class="font-bold">{i + 1}</span>
 							<span class="text-base-content/65 truncate text-sm">{previousText(previous[i])}</span>
-							<span class="text-right text-lg font-bold tabular-nums"
-								>{cells(draft, draft.weightUnset)[0]}</span
-							>
-							<span class="text-right text-lg font-bold tabular-nums"
-								>{cells(draft, draft.weightUnset)[1]}</span
-							>
+							<span class="text-right text-lg font-bold tabular-nums">
+								{cells(draft, draft.weightUnset)[0]}
+							</span>
+							<span class="text-right text-lg font-bold tabular-nums">
+								{cells(draft, draft.weightUnset)[1]}
+							</span>
 							<span class="flex justify-end">
 								<button
 									class="border-primary hover:bg-primary/15 tap-target h-8 w-8 rounded-full border-2 transition-colors"
