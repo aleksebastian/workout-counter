@@ -42,9 +42,9 @@
 		class="bg-primary text-primary-content flex h-6.5 w-6.5 items-center justify-center rounded-full"
 		aria-hidden="true"
 	>
-		<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-			><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg
-		>
+		<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+			<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+		</svg>
 	</span>
 {:else if day.planned > 1}
 	<svg class="h-6.5 w-6.5" viewBox="0 0 26 26" aria-hidden="true">

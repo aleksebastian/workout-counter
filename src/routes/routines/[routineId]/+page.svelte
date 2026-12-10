@@ -152,23 +152,24 @@
 	{@const last = lastSet(row.workout)}
 	{@const doneNow = isDoneToday(row.workout, row.ex.targetSets)}
 	<div class="flex min-w-0 flex-1 items-center gap-3">
-		<span class="text-base-content/65 w-5 shrink-0 text-right text-xs font-medium">{index + 1}</span
-		>
+		<span class="text-base-content/65 w-5 shrink-0 text-right text-xs font-medium">
+			{index + 1}
+		</span>
 		<div class="flex min-w-0 flex-1 flex-col gap-1">
 			<div class="flex items-center gap-2">
 				<span class="truncate text-sm font-semibold">{row.workout.name}</span>
 				{#if doneNow}
-					<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none"
-						>Today</span
-					>
+					<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none">
+						Today
+					</span>
 				{/if}
 			</div>
 			{#if row.ex.targetSets || row.ex.minReps || row.ex.maxReps}
 				<div class="flex flex-wrap items-center gap-1.5">
 					{#if row.ex.targetSets}
-						<span class="badge badge-sm badge-outline font-medium"
-							>{counted(row.ex.targetSets, 'set')}</span
-						>
+						<span class="badge badge-sm badge-outline font-medium">
+							{counted(row.ex.targetSets, 'set')}
+						</span>
 					{/if}
 					{#if row.ex.minReps || row.ex.maxReps}
 						<span class="badge badge-sm badge-outline font-medium">
@@ -179,9 +180,9 @@
 			{/if}
 			{#if last}
 				<div class="flex flex-wrap items-center gap-1.5">
-					<span class="text-base-content/65 text-xs"
-						>{formatDistanceToNow(new Date(last.date), { addSuffix: true })}</span
-					>
+					<span class="text-base-content/65 text-xs">
+						{formatDistanceToNow(new Date(last.date), { addSuffix: true })}
+					</span>
 					<span class="badge badge-sm badge-ghost font-medium">{counted(last.reps, 'rep')}</span>
 					{#if last.weight && last.weight > 0}
 						<span class="badge badge-sm badge-ghost font-medium">{last.weight} {unit}</span>
@@ -213,10 +214,9 @@
 					<button
 						class="btn btn-primary btn-sm tap-target"
 						onclick={() => goto(runRoutineHref(routine.id))}
-						>{training.isRunning({ type: 'routine', routineId: routine.id })
-							? 'Resume'
-							: 'Start'}</button
 					>
+						{training.isRunning({ type: 'routine', routineId: routine.id }) ? 'Resume' : 'Start'}
+					</button>
 				{/if}
 				<RowMenuButton label="Routine options" onclick={() => (showRoutineMenu = true)} />
 			</div>

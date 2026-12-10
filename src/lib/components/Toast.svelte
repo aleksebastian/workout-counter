@@ -23,8 +23,10 @@
 				onclick={() => {
 					action.onClick();
 					dismiss();
-				}}>{action.label}</button
+				}}
 			>
+				{action.label}
+			</button>
 		{/if}
 		{#if dismissible}
 			<CloseButton onclick={dismiss} />

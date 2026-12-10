@@ -71,9 +71,9 @@
 {:else if restTimer.active && compact}
 	<div class="bg-base-200 relative overflow-hidden rounded-2xl {className}">
 		<div class="flex h-11 items-center gap-1 pl-4">
-			<span class="text-base-content/65 shrink-0 text-xs font-semibold tracking-widest uppercase"
-				>Rest</span
-			>
+			<span class="text-base-content/65 shrink-0 text-xs font-semibold tracking-widest uppercase">
+				Rest
+			</span>
 			<span class="text-base-content/65 ml-1 min-w-0 flex-1 truncate text-sm">
 				{next ?? (restTimer.source ? `${restTimer.source} timer` : 'Next set coming up')}
 			</span>
@@ -82,8 +82,10 @@
 			<button
 				class="btn btn-ghost h-11 min-h-0 rounded-full px-2.5 text-sm font-semibold"
 				onclick={() => restTimer.extend(30_000)}
-				aria-label="Add 30 seconds to rest">+30s</button
+				aria-label="Add 30 seconds to rest"
 			>
+				+30s
+			</button>
 			<button
 				class="btn btn-circle btn-ghost text-base-content/30 h-11 min-h-0 w-11"
 				onclick={() => restTimer.stop()}
@@ -112,9 +114,9 @@
 				onclick={() => goto('/train/run')}
 			>
 				<span class="min-w-0 flex-1">
-					<span class="text-base-content/65 block text-xs font-semibold tracking-widest uppercase"
-						>Rest</span
-					>
+					<span class="text-base-content/65 block text-xs font-semibold tracking-widest uppercase">
+						Rest
+					</span>
 					<!-- Naming the source makes the routine-over-default precedence visible,
 					     rather than leaving the user to wonder why this rest is 2:00 today. -->
 					<span class="text-base-content/65 mt-0.5 block truncate text-xs">
@@ -126,8 +128,9 @@
 					</span>
 				</span>
 
-				<span class="text-primary-strong text-3xl font-black tabular-nums">{restTimer.display}</span
-				>
+				<span class="text-primary-strong text-3xl font-black tabular-nums">
+					{restTimer.display}
+				</span>
 			</button>
 
 			<button

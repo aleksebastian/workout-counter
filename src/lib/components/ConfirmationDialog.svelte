@@ -67,9 +67,9 @@
 				{actionLabel}
 			</button>
 			{#if secondaryLabel}
-				<button class="btn btn-ghost text-error-strong tap-target w-full" value="secondary"
-					>{secondaryLabel}</button
-				>
+				<button class="btn btn-ghost text-error-strong tap-target w-full" value="secondary">
+					{secondaryLabel}
+				</button>
 			{/if}
 			<button class="btn btn-ghost tap-target w-full" value="cancel">{cancelLabel}</button>
 		</div>

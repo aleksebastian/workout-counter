@@ -178,23 +178,27 @@
 							<span class="font-semibold">{m.exercise.name}</span>
 							<span class="text-base-content/70">looks like your</span>
 							<span class="font-semibold">“{m.match!.workout.name}”</span>
-							<span class="text-base-content/65 text-xs"
-								>· {counted(m.match!.workout.sets.length, 'set')} logged</span
-							>
+							<span class="text-base-content/65 text-xs">
+								· {counted(m.match!.workout.sets.length, 'set')} logged
+							</span>
 						</p>
 						<div class="join w-full" role="group" aria-label="Match for {m.exercise.name}">
 							<button
 								class="btn btn-sm join-item flex-1"
 								class:btn-primary={choice === 'mine'}
 								aria-pressed={choice === 'mine'}
-								onclick={() => (aliasChoices[m.exercise.id] = 'mine')}>Use mine</button
+								onclick={() => (aliasChoices[m.exercise.id] = 'mine')}
 							>
+								Use mine
+							</button>
 							<button
 								class="btn btn-sm join-item flex-1"
 								class:btn-primary={choice === 'new'}
 								aria-pressed={choice === 'new'}
-								onclick={() => (aliasChoices[m.exercise.id] = 'new')}>Add as new</button
+								onclick={() => (aliasChoices[m.exercise.id] = 'new')}
 							>
+								Add as new
+							</button>
 						</div>
 					</div>
 				{/each}
@@ -205,9 +209,9 @@
 			<label class="flex cursor-pointer items-center justify-between gap-3 py-1">
 				<span class="text-sm">
 					Make it my active program
-					<span class="text-base-content/65 block text-xs"
-						>Train will guide you through each day</span
-					>
+					<span class="text-base-content/65 block text-xs">
+						Train will guide you through each day
+					</span>
 				</span>
 				<input type="checkbox" class="toggle toggle-primary" bind:checked={makeActive} />
 			</label>

@@ -39,6 +39,7 @@
 		stroke="currentColor"
 		stroke-width="2.5"
 		aria-hidden="true"
-		><path stroke-linecap="round" d={kind === 'increase' ? 'M12 5v14M5 12h14' : 'M5 12h14'} /></svg
 	>
+		<path stroke-linecap="round" d={kind === 'increase' ? 'M12 5v14M5 12h14' : 'M5 12h14'} />
+	</svg>
 </button>
