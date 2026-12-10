@@ -89,10 +89,8 @@
 							: isScheduled
 								? 'text-base-content'
 								: 'text-base-content/65'
-					].join(' ')}
+					].join(' ')}>{label}</span
 				>
-					{label}
-				</span>
 				<div
 					class={[
 						'rounded-full transition-all',
@@ -138,9 +136,9 @@
 				<button class="btn btn-primary" onclick={() => (showNew = true)}>
 					Create your first program
 				</button>
-				<a class="btn btn-ghost btn-sm" href={discoverHref('programs')}>
-					Browse ready-made programs
-				</a>
+				<a class="btn btn-ghost btn-sm" href={discoverHref('programs')}
+					>Browse ready-made programs</a
+				>
 			</div>
 		</div>
 	{/snippet}
@@ -198,38 +196,34 @@
 									class="btn btn-ghost btn-sm w-full"
 									onclick={() =>
 										goto(runProgramHref(activeProgram.id, todayDow, sessionId, { fresh: true }))}
+									>Done today · Start again</button
 								>
-									Done today · Start again
-								</button>
 							{:else if ended}
 								<div class="flex gap-2">
 									<button
 										class="btn btn-primary btn-sm flex-1"
 										onclick={() =>
 											goto(runProgramHref(activeProgram.id, todayDow, sessionId, { resume: true }))}
+										>Resume · {ended.done} of {ended.total} done</button
 									>
-										Resume · {ended.done} of {ended.total} done
-									</button>
 									<button
 										class="btn btn-ghost btn-sm"
 										onclick={() =>
 											goto(runProgramHref(activeProgram.id, todayDow, sessionId, { fresh: true }))}
+										>Start over</button
 									>
-										Start over
-									</button>
 								</div>
 							{:else}
 								<button
 									class="btn btn-primary btn-sm w-full"
 									onclick={() => goto(runProgramHref(activeProgram.id, todayDow, sessionId))}
+									>Start today's workout</button
 								>
-									Start today's workout
-								</button>
 							{/if}
 						{:else}
-							<a href={`/programs/${activeProgram.id}`} class="text-base-content/65 text-xs">
-								Rest day{nextUpLabel(activeProgram)}
-							</a>
+							<a href={`/programs/${activeProgram.id}`} class="text-base-content/65 text-xs"
+								>Rest day{nextUpLabel(activeProgram)}</a
+							>
 						{/if}
 					</div>
 				</div>

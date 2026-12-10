@@ -123,9 +123,9 @@
 					{@render label('Pace')}
 					<span class="font-bold tabular-nums">{pace}</span>
 					{#if record}
-						<span class="badge badge-sm bg-primary/15 text-primary-strong ml-auto border-none">
-							PR pace
-						</span>
+						<span class="badge badge-sm bg-primary/15 text-primary-strong ml-auto border-none"
+							>PR pace</span
+						>
 					{/if}
 				</div>
 			{/if}

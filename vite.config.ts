@@ -17,9 +17,9 @@ export default defineConfig({
 	},
 	build: {
 		// The Firestore chunk below (Firestore plus the Firebase core it needs) is
-		// ~580 kB minified on its own (Firebase 13) and can't be split further.
-		// Anything else past this size is ours and should still warn.
-		chunkSizeWarningLimit: 600,
+		// ~535 kB minified on its own and can't be split further. Anything else
+		// past this size is ours and should still warn.
+		chunkSizeWarningLimit: 560,
 		rolldownOptions: {
 			output: {
 				// The Firebase SDK is most of the app's JS and changes far less often

@@ -326,25 +326,20 @@
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
-					stroke-width="3"
+					stroke-width="3"><path stroke-linecap="round" d="M5 12h14" /></svg
 				>
-					<path stroke-linecap="round" d="M5 12h14" />
-				</svg>
 			{/if}
 		</span>
 		<span class="min-w-0 flex-1">
 			<span
 				class="block truncate text-sm font-semibold {r.state === 'removing' ? 'line-through' : ''}"
+				>{r.name}</span
 			>
-				{r.name}
-			</span>
 			<span
 				class="block truncate text-xs {r.state === 'removing'
 					? 'text-error-strong font-medium'
-					: 'text-base-content/65'}"
+					: 'text-base-content/65'}">{r.sub}</span
 			>
-				{r.sub}
-			</span>
 		</span>
 	</button>
 {/snippet}
@@ -359,10 +354,8 @@
 						class="tab"
 						class:tab-active={segment === id}
 						aria-selected={segment === id}
-						onclick={() => (segment = id)}
+						onclick={() => (segment = id)}>{label}</button
 					>
-						{label}
-					</button>
 				{/each}
 			</div>
 		{/if}
@@ -384,9 +377,9 @@
 {/snippet}
 
 {#snippet footer()}
-	<button class="btn w-full {picks.length ? 'btn-primary' : 'btn-error'}" onclick={confirm}>
-		{confirmLabel}
-	</button>
+	<button class="btn w-full {picks.length ? 'btn-primary' : 'btn-error'}" onclick={confirm}
+		>{confirmLabel}</button
+	>
 {/snippet}
 
 <BottomSheet
@@ -406,9 +399,9 @@
 					class="border-primary/40 text-primary-strong rounded-box flex items-center gap-3 border border-dashed px-4 py-3 text-left"
 					onclick={() => pickTyped(createName!)}
 				>
-					<span class="flex h-6 w-6 shrink-0 items-center justify-center text-lg leading-none">
-						+
-					</span>
+					<span class="flex h-6 w-6 shrink-0 items-center justify-center text-lg leading-none"
+						>+</span
+					>
 					<span class="min-w-0 flex-1 truncate text-sm font-semibold">Create “{createName}”</span>
 				</button>
 			{/if}

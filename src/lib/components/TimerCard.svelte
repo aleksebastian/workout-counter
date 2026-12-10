@@ -53,10 +53,8 @@
 					paused ? 'text-base-content/65' : 'text-primary-strong'
 				]}
 				role="timer"
-				aria-live="off"
+				aria-live="off">{formatSeconds(seconds ?? 0)}</span
 			>
-				{formatSeconds(seconds ?? 0)}
-			</span>
 			{#if target}
 				<span class="text-base-content/65 text-xs tabular-nums">
 					{over && seconds !== null
@@ -78,16 +76,15 @@
 		{#if seconds === null}
 			<!-- Started from the main button, under the card. -->
 		{:else if paused}
-			<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={onResume}>
-				Resume
-			</button>
+			<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={onResume}
+				>Resume</button
+			>
 		{:else}
-			<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={onPause}>
-				Pause
-			</button>
+			<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={onPause}>Pause</button
+			>
 		{/if}
-		<button class="text-primary-strong text-left text-sm font-semibold" onclick={onManual}>
-			Enter time instead
-		</button>
+		<button class="text-primary-strong text-left text-sm font-semibold" onclick={onManual}
+			>Enter time instead</button
+		>
 	</div>
 </div>

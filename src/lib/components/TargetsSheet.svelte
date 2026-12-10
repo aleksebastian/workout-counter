@@ -146,10 +146,8 @@
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
-					stroke-width="2.5"
+					stroke-width="2.5"><path stroke-linecap="round" d="M5 12h14" /></svg
 				>
-					<path stroke-linecap="round" d="M5 12h14" />
-				</svg>
 			</button>
 			<button
 				class="btn btn-circle btn-ghost btn-sm"
@@ -162,10 +160,8 @@
 					fill="none"
 					viewBox="0 0 24 24"
 					stroke="currentColor"
-					stroke-width="2.5"
+					stroke-width="2.5"><path stroke-linecap="round" d="M12 5v14M5 12h14" /></svg
 				>
-					<path stroke-linecap="round" d="M12 5v14M5 12h14" />
-				</svg>
 			</button>
 		</div>
 	</div>

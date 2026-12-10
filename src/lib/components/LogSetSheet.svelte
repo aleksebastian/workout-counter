@@ -216,10 +216,8 @@
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="2.5"
+					stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round" /></svg
 				>
-					<path d="M12 5v14M5 12h14" stroke-linecap="round" />
-				</svg>
 			</span>
 		{:else}
 			<Chevron />
@@ -251,9 +249,8 @@
 						fill="none"
 						stroke="currentColor"
 						stroke-width="2.5"
+						><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg
 					>
-						<path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
 					All exercises
 				</button>
 				<span class="text-base-content/65 ml-auto truncate text-xs">
@@ -269,12 +266,11 @@
 					stroke="currentColor"
 					stroke-width="2.2"
 					aria-hidden="true"
-				>
-					<path
+					><path
 						d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"
 						stroke-linecap="round"
-					/>
-				</svg>
+					/></svg
+				>
 				<!-- Not a credential field, so iOS doesn't offer Passwords above the keyboard. -->
 				<input
 					id="log-set-search"
@@ -353,10 +349,8 @@
 				<button
 					type="button"
 					class="btn btn-ghost text-primary-strong"
-					onclick={() => create(createName!)}
+					onclick={() => create(createName!)}>+ New exercise “{createName}”</button
 				>
-					+ New exercise “{createName}”
-				</button>
 			{:else if !query && !workouts.length}
 				<p class="text-base-content/65 py-6 text-center text-sm">
 					No exercises yet. Search to find one in Discover, or type a name to create it.

@@ -172,19 +172,17 @@
 				<div class="grid grid-cols-2 gap-x-6 gap-y-3">
 					{#each comparisonStats as stat, i (i)}
 						<div class="flex flex-col">
-							<span class="text-base-content/65 text-[10px] font-semibold tracking-wider uppercase">
-								{stat.label}
-							</span>
+							<span class="text-base-content/65 text-[10px] font-semibold tracking-wider uppercase"
+								>{stat.label}</span
+							>
 							<span class="text-xl leading-tight font-bold tabular-nums">{stat.value}</span>
 							<span
 								class="text-xs font-semibold {stat.delta.pos === true
 									? 'text-success-strong'
 									: stat.delta.pos === false
 										? 'text-error-strong'
-										: 'text-base-content/65'}"
+										: 'text-base-content/65'}">{stat.delta.str}</span
 							>
-								{stat.delta.str}
-							</span>
 						</div>
 					{/each}
 				</div>

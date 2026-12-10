@@ -92,18 +92,16 @@
 			</div>
 
 			<div class="flex gap-2">
-				<button class="btn btn-ghost flex-1" onclick={() => (confirmingDelete = false)}>
-					Cancel
-				</button>
+				<button class="btn btn-ghost flex-1" onclick={() => (confirmingDelete = false)}
+					>Cancel</button
+				>
 				<button
 					class="btn btn-error flex-1"
 					onclick={() => {
 						onDelete();
 						open = false;
-					}}
+					}}>Delete</button
 				>
-					Delete
-				</button>
 			</div>
 		{:else}
 			{#if measure === 'reps'}
@@ -115,10 +113,8 @@
 			<div class="flex flex-col gap-1.5">
 				<label
 					class="text-base-content/65 text-xs font-semibold tracking-widest uppercase"
-					for="edit-set-notes"
+					for="edit-set-notes">Notes</label
 				>
-					Notes
-				</label>
 				<input
 					id="edit-set-notes"
 					type="text"
@@ -131,10 +127,8 @@
 			<div class="flex flex-col gap-1.5">
 				<label
 					class="text-base-content/65 text-xs font-semibold tracking-widest uppercase"
-					for="edit-set-date"
+					for="edit-set-date">Date &amp; Time</label
 				>
-					Date &amp; Time
-				</label>
 				<input
 					id="edit-set-date"
 					type="datetime-local"

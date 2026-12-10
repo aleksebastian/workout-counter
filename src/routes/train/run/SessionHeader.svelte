@@ -95,10 +95,8 @@
 		{#if onFinish}
 			<button
 				class="btn btn-sm bg-primary/15 text-primary-strong hover:bg-primary/25 h-9 rounded-full border-none px-4 text-sm font-bold shadow-none"
-				onclick={onFinish}
+				onclick={onFinish}>Finish</button
 			>
-				Finish
-			</button>
 		{/if}
 	</div>
 </header>

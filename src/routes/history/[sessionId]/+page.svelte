@@ -161,13 +161,13 @@
 				aria-label="Workout options"
 				onclick={() => (menuOpen = true)}
 			>
-				<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-					<circle cx="12" cy="5" r="1.75" /><circle cx="12" cy="12" r="1.75" /><circle
+				<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+					><circle cx="12" cy="5" r="1.75" /><circle cx="12" cy="12" r="1.75" /><circle
 						cx="12"
 						cy="19"
 						r="1.75"
-					/>
-				</svg>
+					/></svg
+				>
 			</button>
 		</div>
 
@@ -189,9 +189,9 @@
 					>
 						<span class="truncate font-semibold">{card.workout.name}</span>
 						{#if card.records.size}
-							<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none">
-								PR
-							</span>
+							<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none"
+								>PR</span
+							>
 						{/if}
 					</a>
 					{#if card.vs}
@@ -199,10 +199,8 @@
 							class={[
 								'shrink-0 text-xs font-semibold',
 								card.vs.startsWith('+') ? 'text-primary-strong' : 'text-base-content/65'
-							]}
+							]}>{card.vs}</span
 						>
-							{card.vs}
-						</span>
 					{/if}
 				</div>
 				<div class="-mx-2 flex flex-col">
@@ -232,10 +230,8 @@
 
 		<button
 			class="btn bg-primary/15 text-primary-strong btn-lg h-13 rounded-2xl border-none shadow-none"
-			onclick={again}
+			onclick={again}>Do this workout again</button
 		>
-			Do this workout again
-		</button>
 	{/if}
 </div>
 
