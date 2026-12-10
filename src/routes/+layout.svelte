@@ -314,8 +314,9 @@
 				<p class="font-semibold">Couldn't load your data</p>
 				<p class="text-base-content/65 mt-1 max-w-xs text-sm">{session.error}</p>
 			</div>
-			<button class="btn btn-primary btn-sm" onclick={() => window.location.reload()}>Reload</button
-			>
+			<button class="btn btn-primary btn-sm" onclick={() => window.location.reload()}>
+				Reload
+			</button>
 		</div>
 	{:else if isAuthLoading}
 		<div class="mx-auto flex w-full max-w-lg flex-col gap-4">

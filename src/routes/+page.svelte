@@ -332,8 +332,9 @@
 		stroke="currentColor"
 		stroke-width="3"
 		aria-hidden="true"
-		><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg
 	>
+		<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
 {/snippet}
 
 {#snippet plus()}
@@ -341,9 +342,9 @@
 		class="bg-primary/15 text-primary-strong flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
 		aria-hidden="true"
 	>
-		<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-			><path d="M12 5v14M5 12h14" stroke-linecap="round" /></svg
-		>
+		<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+			<path d="M12 5v14M5 12h14" stroke-linecap="round" />
+		</svg>
 	</span>
 {/snippet}
 
@@ -357,9 +358,9 @@
 			<span class="bg-base-content/10 truncate rounded-full px-2.5 py-1 text-xs">{name}</span>
 		{/each}
 		{#if preview.more}
-			<span class="bg-base-content/10 shrink-0 rounded-full px-2.5 py-1 text-xs"
-				>+{preview.more} more</span
-			>
+			<span class="bg-base-content/10 shrink-0 rounded-full px-2.5 py-1 text-xs">
+				+{preview.more} more
+			</span>
 		{/if}
 	</div>
 {/snippet}
@@ -402,18 +403,22 @@
 			<div class="flex flex-col gap-1">
 				<button
 					class="btn btn-primary btn-lg h-13 rounded-2xl"
-					onclick={() => start({ resume: true })}>Resume workout</button
+					onclick={() => start({ resume: true })}
 				>
-				<button class="btn btn-ghost btn-sm" onclick={() => start({ fresh: true })}
-					>Start over</button
-				>
+					Resume workout
+				</button>
+				<button class="btn btn-ghost btn-sm" onclick={() => start({ fresh: true })}>
+					Start over
+				</button>
 			</div>
 		{:else}
 			<button
 				class="btn btn-primary btn-lg h-13 rounded-2xl"
 				aria-label="Start {heroTitle}"
-				onclick={() => start()}>Start workout</button
+				onclick={() => start()}
 			>
+				Start workout
+			</button>
 		{/if}
 	</div>
 {/snippet}
@@ -428,13 +433,17 @@
 		{#if row.status === 'done'}
 			<span
 				class="bg-primary text-primary-content flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
-				aria-label="Done">{@render check('h-3.5 w-3.5')}</span
+				aria-label="Done"
 			>
+				{@render check('h-3.5 w-3.5')}
+			</span>
 		{:else if row.status === 'live'}
 			<span
 				class="border-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2"
-				aria-label="In progress"><span class="bg-primary h-2 w-2 rounded-full"></span></span
+				aria-label="In progress"
 			>
+				<span class="bg-primary h-2 w-2 rounded-full"></span>
+			</span>
 		{:else}
 			<span
 				class="border-base-300 h-6 w-6 shrink-0 rounded-full border-2"
@@ -462,10 +471,9 @@
 					class="btn btn-sm bg-base-100 shrink-0 border-none shadow-none"
 					aria-label="Start {name}"
 					onclick={() => startRow(row)}
-					>{row.status === 'partial' && training.endedToday(row.source)
-						? 'Resume'
-						: 'Start'}</button
 				>
+					{row.status === 'partial' && training.endedToday(row.source) ? 'Resume' : 'Start'}
+				</button>
 			{/if}
 		{/if}
 	</div>
@@ -510,9 +518,9 @@
 						<span class="text-base-content/65">· {progress.setDetail}</span>
 					</p>
 				{/if}
-				<button class="btn btn-primary btn-lg h-13 rounded-2xl" onclick={() => goto('/train/run')}
-					>Resume workout</button
-				>
+				<button class="btn btn-primary btn-lg h-13 rounded-2xl" onclick={() => goto('/train/run')}>
+					Resume workout
+				</button>
 			</div>
 		{:else if hero === 'done' && endedToday}
 			<div
@@ -521,8 +529,9 @@
 				<div class="flex items-center gap-3">
 					<span
 						class="bg-primary text-primary-content flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-						>{@render check()}</span
 					>
+						{@render check()}
+					</span>
 					<div class="min-w-0">
 						{@render eyebrow('Done today', 'text-primary-strong')}
 						<p class="truncate text-lg font-bold">{endedToday.name}</p>
@@ -552,10 +561,11 @@
 									stroke-width="2"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									><path
-										d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 0 1-10 0V4Zm10 1h3a3 3 0 0 1-3 3M7 5H4a3 3 0 0 0 3 3"
-									/></svg
 								>
+									<path
+										d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 0 1-10 0V4Zm10 1h3a3 3 0 0 1-3 3M7 5H4a3 3 0 0 0 3 3"
+									/>
+								</svg>
 							</span>
 							<span class="flex min-w-0 flex-col">
 								<span class="font-semibold">{counted(records.length, 'new PR')}</span>
@@ -567,8 +577,10 @@
 				<div class="flex gap-2">
 					<a
 						class="btn bg-primary/15 text-primary-strong flex-1 border-none shadow-none"
-						href={historyItemHref(endedToday.id)}>See workout</a
+						href={historyItemHref(endedToday.id)}
 					>
+						See workout
+					</a>
 					{#if againSource}
 						<button
 							class="btn btn-ghost"
@@ -584,8 +596,10 @@
 												}
 											)
 										: runRoutineHref(againSource!.routineId, { fresh: true })
-								)}>Start again</button
+								)}
 						>
+							Start again
+						</button>
 					{/if}
 				</div>
 			</div>
@@ -607,12 +621,13 @@
 							fill="none"
 							stroke="currentColor"
 							stroke-width="2"
-							><path
+						>
+							<path
 								d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-							/></svg
-						>
+							/>
+						</svg>
 					</span>
 					<div>
 						<p class="font-semibold">Rest day</p>
@@ -668,9 +683,9 @@
 									: 'Counts down after each set, with an alert when rest is up'}
 							</p>
 						</div>
-						<button class="btn btn-sm shrink-0" onclick={setUpRestTimer}
-							>{timerOn ? 'Turn on alerts' : 'Turn on'}</button
-						>
+						<button class="btn btn-sm shrink-0" onclick={setUpRestTimer}>
+							{timerOn ? 'Turn on alerts' : 'Turn on'}
+						</button>
 					</div>
 					{#if notifStatus === 'needs-install' && showInstallSteps}
 						<p class="text-base-content/70 text-xs">
@@ -685,9 +700,9 @@
 			<section class="flex flex-col gap-2" aria-label="Today's plan">
 				<div class="flex items-baseline justify-between">
 					{@render eyebrow("Today's plan")}
-					<span class="text-base-content/65 text-xs tabular-nums"
-						>{doneCount} of {plan.length} done</span
-					>
+					<span class="text-base-content/65 text-xs tabular-nums">
+						{doneCount} of {plan.length} done
+					</span>
 				</div>
 				{#each plan as row (row.session.id)}
 					{#if row.upNext && hero === 'program'}
@@ -719,11 +734,11 @@
 				>
 					<span class="flex min-w-0 flex-1 flex-col">
 						<span class="truncate font-semibold">{lastLog.name}</span>
-						<span class="text-base-content/65 text-xs"
-							>{ago(lastLog.endedAt)} · {counted(lastLog.totals.sets, 'set')} · {Math.round(
+						<span class="text-base-content/65 text-xs">
+							{ago(lastLog.endedAt)} · {counted(lastLog.totals.sets, 'set')} · {Math.round(
 								logDuration(lastLog) / 60_000
-							)} min</span
-						>
+							)} min
+						</span>
 					</span>
 					<Chevron />
 				</a>
@@ -735,9 +750,9 @@
 			<section class="flex flex-col gap-2">
 				<div class="flex items-baseline justify-between">
 					{@render eyebrow(othersLabel)}
-					<a class="text-primary-strong text-sm font-semibold" href={libraryHref('routines')}
-						>All routines</a
-					>
+					<a class="text-primary-strong text-sm font-semibold" href={libraryHref('routines')}>
+						All routines
+					</a>
 				</div>
 				<div class="bg-base-200 divide-base-300 flex flex-col divide-y overflow-hidden rounded-2xl">
 					{#each others as routine (routine.id)}
@@ -745,17 +760,19 @@
 						<div class="flex items-center gap-2 px-4 py-3">
 							<a href={`/routines/${routine.id}`} class="flex min-w-0 flex-1 flex-col">
 								<span class="truncate font-semibold">{routine.name}</span>
-								<span class="text-base-content/65 text-xs"
-									>{counted(routine.exercises.length, 'exercise')} · {last
+								<span class="text-base-content/65 text-xs">
+									{counted(routine.exercises.length, 'exercise')} · {last
 										? `last done ${ago(last)}`
-										: 'never done'}</span
-								>
+										: 'never done'}
+								</span>
 							</a>
 							<button
 								class="btn btn-sm bg-base-300 shrink-0 border-none shadow-none"
 								aria-label="Start {routine.name}"
-								onclick={() => goto(runRoutineHref(routine.id))}>Start</button
+								onclick={() => goto(runRoutineHref(routine.id))}
 							>
+								Start
+							</button>
 						</div>
 					{/each}
 				</div>

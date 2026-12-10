@@ -4,12 +4,15 @@ allowBuilds:
   protobufjs: false
 
 # Patched versions of transitive dependencies flagged by `pnpm audit`, until
-# firebase / firebase-admin ship them. Drop each once the audit stays clean
-# without it.
+# the packages that pull them in ship them. Drop each once the audit stays
+# clean without it.
 overrides:
+  # firebase / firebase-admin
   '@grpc/grpc-js': ^1.14.5
-  re2js: ^2.8.7
-  '@fastify/busboy': ^3.2.2
-  fast-xml-parser: ^5.12.0
-# Left as is: uuid@9 under google-auth-library / gaxios. Its advisory covers
-# v3/v5/v6 called with a buffer; those libraries only call v4().
+  # @sveltejs/kit 2 asks for ^0.6.0; 0.7 only tightens name/path/domain checks.
+  # Goes away with SvelteKit 3.
+  cookie: ^0.7.2
+# Left as is: tar@7 under @vercel/nft (build time only; the fix is tar 8, a
+# major @vercel/nft doesn't accept yet), and the SvelteKit advisories fixed only
+# in 3.x, which cover remote functions, enhanced forms and prerendering — none
+# of which this app uses.

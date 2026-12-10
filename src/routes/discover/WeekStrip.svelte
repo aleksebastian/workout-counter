@@ -12,8 +12,10 @@
 			<span
 				class="text-[9px] leading-none font-bold {on
 					? 'text-base-content'
-					: 'text-base-content/65'}">{label}</span
+					: 'text-base-content/65'}"
 			>
+				{label}
+			</span>
 			<div class="h-1 w-1 rounded-full {on ? 'bg-primary/60' : 'bg-transparent'}"></div>
 		</div>
 	{/each}

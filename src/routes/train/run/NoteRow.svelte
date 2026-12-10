@@ -186,16 +186,17 @@
 					{#if next}
 						<span
 							class="text-base-content/65 shrink-0 text-xs font-semibold tracking-widest uppercase"
-							>Up next</span
 						>
+							Up next
+						</span>
 						<span class="min-w-0 truncate">
 							<span class="font-bold">{next.name}</span>
 							<span class="text-base-content/70">· {next.detail}</span>
 						</span>
 					{:else}
-						<span class="text-base-content/65 text-xs font-semibold tracking-widest uppercase"
-							>Last exercise</span
-						>
+						<span class="text-base-content/65 text-xs font-semibold tracking-widest uppercase">
+							Last exercise
+						</span>
 					{/if}
 				</div>
 			{/if}

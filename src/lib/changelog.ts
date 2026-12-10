@@ -21,6 +21,13 @@ export interface ChangelogEntry {
 /** Newest first. */
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		version: '0.21.6',
+		date: '2026-12-09',
+		fixed: [
+			'Updated the building blocks the app runs on, with their latest security fixes. Nothing should look or work any differently'
+		]
+	},
+	{
 		version: '0.21.5',
 		date: '2026-11-20',
 		improved: [

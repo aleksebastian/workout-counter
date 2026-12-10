@@ -42,9 +42,9 @@
 				aria-label={dayLabel(day)}
 			>
 				<DayRing {day} />
-				<span aria-hidden="true"
-					>{new Date(day.start).toLocaleDateString('en', { weekday: 'short' })}</span
-				>
+				<span aria-hidden="true">
+					{new Date(day.start).toLocaleDateString('en', { weekday: 'short' })}
+				</span>
 			</li>
 		{/each}
 	</ul>
