@@ -12,7 +12,9 @@ overrides:
   # @sveltejs/kit 2 asks for ^0.6.0; 0.7 only tightens name/path/domain checks.
   # Goes away with SvelteKit 3.
   cookie: ^0.7.2
-# Left as is: tar@7 under @vercel/nft (build time only; the fix is tar 8, a
+# Left as is: uuid@9 under google-auth-library / gaxios (firebase-admin 13). Its
+# advisory covers v3/v5/v6 called with a buffer; those libraries only call v4().
+# tar@7 under @vercel/nft (build time only; the fix is tar 8, a
 # major @vercel/nft doesn't accept yet), and the SvelteKit advisories fixed only
 # in 3.x, which cover remote functions, enhanced forms and prerendering — none
 # of which this app uses.
