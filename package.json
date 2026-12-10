@@ -26,7 +26,6 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "^26.6.11",
-		"@types/web-push": "^3.6.4",
 		"@typescript-eslint/eslint-plugin": "^8.75.0",
 		"@typescript-eslint/parser": "^8.75.0",
 		"daisyui": "^5.8.3",
