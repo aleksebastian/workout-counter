@@ -76,14 +76,15 @@ const sent = vi.hoisted(() => ({
 	gone: new Set<string>(),
 	down: new Set<string>()
 }));
-// web-push 4 is ESM with named exports only (no default export).
 vi.mock('web-push', () => ({
-	setVapidDetails: vi.fn(),
-	sendNotification: vi.fn(async (sub: { endpoint: string }) => {
-		if (sent.gone.has(sub.endpoint)) throw Object.assign(new Error('gone'), { statusCode: 410 });
-		if (sent.down.has(sub.endpoint)) throw Object.assign(new Error('down'), { statusCode: 503 });
-		sent.endpoints.push(sub.endpoint);
-	})
+	default: {
+		setVapidDetails: vi.fn(),
+		sendNotification: vi.fn(async (sub: { endpoint: string }) => {
+			if (sent.gone.has(sub.endpoint)) throw Object.assign(new Error('gone'), { statusCode: 410 });
+			if (sent.down.has(sub.endpoint)) throw Object.assign(new Error('down'), { statusCode: 503 });
+			sent.endpoints.push(sub.endpoint);
+		})
+	}
 }));
 
 const devices = await import('./_devices');

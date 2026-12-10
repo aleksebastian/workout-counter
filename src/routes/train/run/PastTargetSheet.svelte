@@ -30,28 +30,22 @@
 			onclick={() => {
 				open = false;
 				onLog(target ?? elapsed ?? 0);
-			}}
+			}}>Log {formatSeconds(target ?? 0)}</button
 		>
-			Log {formatSeconds(target ?? 0)}
-		</button>
 		<button
 			class="btn btn-lg bg-base-200 w-full border-none shadow-none"
 			onclick={() => {
 				open = false;
 				onLog(elapsed ?? 0);
-			}}
+			}}>Log {formatSeconds(elapsed ?? 0)}</button
 		>
-			Log {formatSeconds(elapsed ?? 0)}
-		</button>
 		<button class="btn btn-ghost btn-lg w-full" onclick={() => (open = false)}>Keep going</button>
 		<button
 			class="text-primary-strong min-h-11 text-sm font-semibold"
 			onclick={() => {
 				open = false;
 				onEnterTime();
-			}}
+			}}>Enter a different time</button
 		>
-			Enter a different time
-		</button>
 	</div>
 </BottomSheet>

@@ -31,21 +31,21 @@
 						href={discoverItemHref('exercises', exercise.id)}
 						class="bg-base-200 hover:bg-base-300 rounded-box flex items-center gap-3 px-4 py-3 transition-colors active:scale-[0.99]"
 					>
-						<span class="text-base-content/65 w-5 shrink-0 text-right text-xs font-medium">
-							{i + 1}
-						</span>
+						<span class="text-base-content/65 w-5 shrink-0 text-right text-xs font-medium"
+							>{i + 1}</span
+						>
 						<div class="flex min-w-0 flex-1 flex-col gap-1">
 							<span class="truncate text-sm font-semibold">{exercise.name}</span>
 							<div class="flex flex-wrap items-center gap-1.5">
 								{#if entry.targetSets}
-									<span class="badge badge-sm badge-outline font-medium">
-										{counted(entry.targetSets, 'set')}
-									</span>
+									<span class="badge badge-sm badge-outline font-medium"
+										>{counted(entry.targetSets, 'set')}</span
+									>
 								{/if}
 								{#if entry.minReps || entry.maxReps}
-									<span class="badge badge-sm badge-outline font-medium">
-										{entry.minReps ?? '?'}–{entry.maxReps ?? '?'} reps
-									</span>
+									<span class="badge badge-sm badge-outline font-medium"
+										>{entry.minReps ?? '?'}–{entry.maxReps ?? '?'} reps</span
+									>
 								{/if}
 								{#if owned.has(exercise.id)}
 									<span class="text-success-strong text-xs font-medium">In your library</span>

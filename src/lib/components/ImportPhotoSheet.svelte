@@ -481,10 +481,8 @@
 		{:else}
 			<button
 				class="btn btn-sm absolute right-2.5 bottom-2.5 rounded-full border-none bg-black/55 text-white"
-				onclick={() => fileInput?.click()}
+				onclick={() => fileInput?.click()}>Change photo</button
 			>
-				Change photo
-			</button>
 		{/if}
 	</div>
 {/snippet}
@@ -505,13 +503,12 @@
 					class="border-base-300 hover:bg-base-200 flex h-56 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed transition-colors"
 					onclick={() => fileInput?.click()}
 				>
-					<span class="text-primary-strong bg-primary/15 rounded-full p-3 [&>svg]:h-6 [&>svg]:w-6">
-						{@html CameraIcon}
-					</span>
+					<span class="text-primary-strong bg-primary/15 rounded-full p-3 [&>svg]:h-6 [&>svg]:w-6"
+						>{@html CameraIcon}</span
+					>
 					<span class="font-semibold">Choose a photo</span>
-					<span class="text-base-content/65 text-sm">
-						A screenshot, notebook page or whiteboard
-					</span>
+					<span class="text-base-content/65 text-sm">A screenshot, notebook page or whiteboard</span
+					>
 				</button>
 			{/if}
 
@@ -519,9 +516,8 @@
 				<label
 					for="import-note"
 					class="text-base-content/70 text-xs font-semibold tracking-widest uppercase"
+					>What should we do with it?</label
 				>
-					What should we do with it?
-				</label>
 				<textarea
 					id="import-note"
 					rows="2"
@@ -530,18 +526,16 @@
 					placeholder="e.g., Add this to my program on Monday morning"
 					bind:value={note}></textarea>
 				<div class="flex flex-wrap gap-1.5">
-					<button class="btn btn-xs rounded-full" onclick={() => suggest('Add to my routines')}>
-						Add to my routines
-					</button>
+					<button class="btn btn-xs rounded-full" onclick={() => suggest('Add to my routines')}
+						>Add to my routines</button
+					>
 					<button
 						class="btn btn-xs rounded-full"
 						onclick={() =>
 							suggest(
 								`Add to ${session.activeProgram ? `my ${session.activeProgram.name} program` : 'a new program'} on ${DAY_FULL[new Date().getDay()]}`
-							)}
+							)}>Add to a program day</button
 					>
-						Add to a program day
-					</button>
 				</div>
 			</div>
 		</div>
@@ -555,9 +549,9 @@
 		</div>
 	{:else if step === 'error'}
 		<div class="flex flex-col items-center gap-2.5 px-2 py-4 text-center">
-			<span class="bg-base-200 text-base-content/70 rounded-full p-4 [&>svg]:h-7 [&>svg]:w-7">
-				{@html CameraIcon}
-			</span>
+			<span class="bg-base-200 text-base-content/70 rounded-full p-4 [&>svg]:h-7 [&>svg]:w-7"
+				>{@html CameraIcon}</span
+			>
 			<p class="font-semibold">{FAILURES[failure].title}</p>
 			<p class="text-base-content/70 max-w-xs text-sm">{FAILURES[failure].body}</p>
 		</div>
@@ -567,10 +561,8 @@
 			<div class="bg-base-200 flex flex-col gap-1 rounded-2xl px-4 py-3">
 				<label
 					for="import-name"
-					class="text-base-content/70 text-xs font-semibold tracking-widest uppercase"
+					class="text-base-content/70 text-xs font-semibold tracking-widest uppercase">Name</label
 				>
-					Name
-				</label>
 				<input
 					id="import-name"
 					class="bg-transparent text-base font-semibold outline-none"
@@ -589,9 +581,9 @@
 				onclick={() => (showWhere = true)}
 			>
 				<span class="flex min-w-0 flex-1 flex-col gap-1">
-					<span class="text-base-content/70 text-xs font-semibold tracking-widest uppercase">
-						Save to
-					</span>
+					<span class="text-base-content/70 text-xs font-semibold tracking-widest uppercase"
+						>Save to</span
+					>
 					<!-- Wraps rather than truncates: with several days, the time of day is at the end. -->
 					<span class="font-medium">{whereLabel}</span>
 				</span>
@@ -628,9 +620,9 @@
 							{#if row.duplicate}
 								<span class="badge badge-warning badge-xs shrink-0">Duplicate</span>
 							{:else if row.kind === 'library'}
-								<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none">
-									In library
-								</span>
+								<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none"
+									>In library</span
+								>
 							{:else if row.kind === 'new'}
 								<span class="badge badge-ghost badge-xs shrink-0">New</span>
 							{/if}
@@ -644,20 +636,16 @@
 										choice === 'mine' ? 'bg-base-300' : 'btn-ghost'
 									]}
 									aria-pressed={choice === 'mine'}
-									onclick={() => choose(row.bundleId, 'mine')}
+									onclick={() => choose(row.bundleId, 'mine')}>Use my {row.mine}</button
 								>
-									Use my {row.mine}
-								</button>
 								<button
 									class={[
 										'btn btn-xs h-8 border-none',
 										choice === 'new' ? 'bg-base-300' : 'btn-ghost'
 									]}
 									aria-pressed={choice === 'new'}
-									onclick={() => choose(row.bundleId, 'new')}
+									onclick={() => choose(row.bundleId, 'new')}>Add as new</button
 								>
-									Add as new
-								</button>
 							</div>
 						{/if}
 					</li>
@@ -677,9 +665,9 @@
 				<button class="btn btn-ghost btn-lg" onclick={cancel}>Cancel</button>
 			{:else if step === 'error'}
 				{#if failure === 'unreadable'}
-					<button class="btn btn-primary btn-lg" onclick={() => fileInput?.click()}>
-						Try another photo
-					</button>
+					<button class="btn btn-primary btn-lg" onclick={() => fileInput?.click()}
+						>Try another photo</button
+					>
 				{:else if failure === 'limit'}
 					<button class="btn btn-primary btn-lg" onclick={() => (open = false)}>Close</button>
 				{:else}
@@ -687,9 +675,9 @@
 					<button class="btn btn-ghost" onclick={() => (step = 'pick')}>Back</button>
 				{/if}
 			{:else}
-				<button class="btn btn-primary btn-lg" disabled={!plan || !!saved} onclick={save}>
-					{saveLabel}
-				</button>
+				<button class="btn btn-primary btn-lg" disabled={!plan || !!saved} onclick={save}
+					>{saveLabel}</button
+				>
 				<button class="btn btn-ghost" onclick={() => (step = 'pick')}>Back to photo</button>
 			{/if}
 		</div>
@@ -717,14 +705,13 @@
 									'grid size-6 shrink-0 place-items-center rounded-full',
 									on ? 'bg-primary text-primary-content' : 'border-base-300 border-2'
 								]}
+								>{#if on}✓{/if}</span
 							>
-								{#if on}✓{/if}
-							</span>
 							<span class="flex-1 truncate font-medium">{p.name}</span>
 							{#if p.id === session.activeProgramId}
-								<span class="badge badge-xs bg-primary/15 text-primary-strong border-none">
-									Active
-								</span>
+								<span class="badge badge-xs bg-primary/15 text-primary-strong border-none"
+									>Active</span
+								>
 							{/if}
 						</button>
 					{/each}
@@ -741,9 +728,8 @@
 								'grid size-6 shrink-0 place-items-center rounded-full',
 								isNew ? 'bg-primary text-primary-content' : 'border-base-300 border-2'
 							]}
+							>{#if isNew}✓{/if}</span
 						>
-							{#if isNew}✓{/if}
-						</span>
 						<span class="flex-1 font-medium">New program</span>
 					</button>
 					{#if destination.type === 'program' && destination.programId === null}
@@ -776,9 +762,8 @@
 									? 'bg-primary text-primary-content'
 									: 'border-base-300 border-2'
 							]}
+							>{#if destination.type === 'routines'}✓{/if}</span
 						>
-							{#if destination.type === 'routines'}✓{/if}
-						</span>
 						<span class="flex-1 font-medium">Just my routines</span>
 					</button>
 				</div>
@@ -798,10 +783,8 @@
 								class={['btn btn-sm px-0', on && 'btn-primary']}
 								aria-pressed={on}
 								aria-label={DAY_FULL[day]}
-								onclick={() => toggleDay(day)}
+								onclick={() => toggleDay(day)}>{DAY_NAMES[day]}</button
 							>
-								{DAY_NAMES[day]}
-							</button>
 						{/each}
 					</div>
 				</div>
@@ -814,18 +797,14 @@
 							<button
 								class={['btn btn-sm', d.slot === slot && 'btn-primary']}
 								aria-pressed={d.slot === slot}
-								onclick={() => setSlot(slot)}
+								onclick={() => setSlot(slot)}>{SLOT_LABEL[slot]}</button
 							>
-								{SLOT_LABEL[slot]}
-							</button>
 						{/each}
 						<button
 							class={['btn btn-sm', !d.slot && 'btn-primary']}
 							aria-pressed={!d.slot}
-							onclick={() => setSlot(undefined)}
+							onclick={() => setSlot(undefined)}>{ANYTIME}</button
 						>
-							{ANYTIME}
-						</button>
 					</div>
 					{#if slotNote}
 						<p class="text-base-content/65 text-xs">{slotNote}</p>
@@ -885,10 +864,8 @@
 			<button
 				class="btn btn-primary btn-lg"
 				disabled={!editing?.exercise.name.trim()}
-				onclick={saveEdit}
+				onclick={saveEdit}>Done</button
 			>
-				Done
-			</button>
 			<button class="btn btn-ghost text-error-strong" onclick={removeRow}>Remove exercise</button>
 		</div>
 	{/snippet}

@@ -63,9 +63,9 @@
 </script>
 
 {#snippet addedBadge()}
-	<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none">
-		In library
-	</span>
+	<span class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none"
+		>In library</span
+	>
 {/snippet}
 
 {#snippet noMatches()}
@@ -95,9 +95,8 @@
 					viewBox="0 0 24 24"
 					stroke="currentColor"
 					stroke-width="2.5"
+					><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg
 				>
-					<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-				</svg>
 			</button>
 		{/if}
 	</div>
@@ -105,9 +104,9 @@
 	{#if tab.current === 'routines' && !search}
 		<section class="bg-base-200 rounded-box flex flex-col gap-3 p-4" aria-label="Upload your own">
 			<div class="flex items-start gap-3">
-				<span class="bg-primary/15 text-primary-strong rounded-full p-2.5 [&>svg]:h-5 [&>svg]:w-5">
-					{@html CameraIcon}
-				</span>
+				<span class="bg-primary/15 text-primary-strong rounded-full p-2.5 [&>svg]:h-5 [&>svg]:w-5"
+					>{@html CameraIcon}</span
+				>
 				<div class="flex flex-col gap-0.5">
 					<p class="font-semibold">Have your own workout?</p>
 					<p class="text-base-content/70 text-sm">
@@ -117,10 +116,8 @@
 			</div>
 			<button
 				class="btn btn-sm bg-primary/15 text-primary-strong tap-target self-start rounded-full border-none"
-				onclick={() => (showImport = true)}
+				onclick={() => (showImport = true)}>Upload your own</button
 			>
-				Upload your own
-			</button>
 		</section>
 	{/if}
 
@@ -137,10 +134,8 @@
 						muscle === filter.id ? 'btn-primary' : 'btn-ghost text-base-content/65'
 					]}
 					aria-pressed={muscle === filter.id}
-					onclick={() => (muscle = filter.id)}
+					onclick={() => (muscle = filter.id)}>{filter.label}</button
 				>
-					{filter.label}
-				</button>
 			{/each}
 		</div>
 
@@ -215,9 +210,9 @@
 							<p class="text-base-content/65 line-clamp-2 text-xs">{program.description}</p>
 							<div class="flex items-center justify-between gap-2">
 								<WeekStrip {days} />
-								<span class="text-base-content/65 text-xs">
-									{days.length}×/week · {LEVEL_LABELS[program.level]}
-								</span>
+								<span class="text-base-content/65 text-xs"
+									>{days.length}×/week · {LEVEL_LABELS[program.level]}</span
+								>
 							</div>
 						</div>
 						<Chevron />

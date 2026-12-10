@@ -137,12 +137,12 @@
 				<button class="btn btn-primary" onclick={() => (showNew = true)}>
 					{@html AddIcon} Create your first routine
 				</button>
-				<button class="btn btn-ghost btn-sm" onclick={() => (showImport = true)}>
-					{@html CameraIcon} Import from photo
-				</button>
-				<a class="btn btn-ghost btn-sm" href={discoverHref('routines')}>
-					Browse ready-made routines
-				</a>
+				<button class="btn btn-ghost btn-sm" onclick={() => (showImport = true)}
+					>{@html CameraIcon} Import from photo</button
+				>
+				<a class="btn btn-ghost btn-sm" href={discoverHref('routines')}
+					>Browse ready-made routines</a
+				>
 			</div>
 		</div>
 	{/snippet}
@@ -162,13 +162,12 @@
 								{#if s.doneToday > 0}
 									<span
 										class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none"
+										>{s.doneToday}/{s.total} today</span
 									>
-										{s.doneToday}/{s.total} today
-									</span>
 								{:else if s.total > 0}
-									<span class="badge badge-ghost badge-xs shrink-0">
-										{`${s.total} ${s.total === 1 ? 'exercise' : 'exercises'}`}
-									</span>
+									<span class="badge badge-ghost badge-xs shrink-0"
+										>{s.total} {s.total === 1 ? 'exercise' : 'exercises'}</span
+									>
 								{/if}
 							</div>
 							<span class="text-base-content/65 text-xs">

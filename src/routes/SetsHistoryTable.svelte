@@ -136,11 +136,11 @@
 				<div class="mb-2 flex justify-between">
 					<h3>{dayHeading(group.date)}</h3>
 					<p>
-						<strong>
-							{measure === 'time' || measure === 'distance'
+						<strong
+							>{measure === 'time' || measure === 'distance'
 								? formatSeconds(group.totalSeconds)
-								: counted(group.totalReps, 'rep')}
-						</strong>
+								: counted(group.totalReps, 'rep')}</strong
+						>
 					</p>
 				</div>
 			{/if}
@@ -194,9 +194,9 @@
 									showEditSheet = true;
 								}}
 							>
-								<span class="text-sm tabular-nums">
-									{measure === 'reps' ? set.reps : formatSet(set, measure, units)}
-								</span>
+								<span class="text-sm tabular-nums"
+									>{measure === 'reps' ? set.reps : formatSet(set, measure, units)}</span
+								>
 								{#if hasWeight}
 									<span class="text-sm">{set.weight ? `${set.weight} ${unit}` : '—'}</span>
 								{/if}
@@ -204,9 +204,8 @@
 								{#if set.notes}
 									<span
 										class="text-base-content/70 col-span-full -mt-1 line-clamp-2 text-sm break-words"
+										>{set.notes}</span
 									>
-										{set.notes}
-									</span>
 								{/if}
 							</button>
 						</div>

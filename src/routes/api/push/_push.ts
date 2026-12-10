@@ -1,4 +1,4 @@
-import { sendNotification, setVapidDetails } from 'web-push';
+import webpush from 'web-push';
 import { VAPID_PRIVATE_KEY, VAPID_SUBJECT } from '$env/static/private';
 import { PUBLIC_VAPID_PUBLIC_KEY } from '$env/static/public';
 import { deviceToNotify, dropDevice } from './_devices';
@@ -10,7 +10,7 @@ import { deviceToNotify, dropDevice } from './_devices';
  */
 export async function sendPushToUser(uid: string, deviceId: string): Promise<void> {
 	// Called at runtime only — avoids running at SvelteKit build-time analysis
-	setVapidDetails(VAPID_SUBJECT, PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+	webpush.setVapidDetails(VAPID_SUBJECT, PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 
 	const payload = JSON.stringify({
 		title: 'Rest Complete! 💪',
@@ -21,7 +21,7 @@ export async function sendPushToUser(uid: string, deviceId: string): Promise<voi
 	const device = await deviceToNotify(uid, deviceId);
 	if (!device) return;
 	try {
-		await sendNotification(device.subscription, payload);
+		await webpush.sendNotification(device.subscription, payload);
 	} catch (err: unknown) {
 		const status = (err as { statusCode?: number }).statusCode;
 		// Expired or unsubscribed: forget it rather than retry.

@@ -127,13 +127,13 @@
 		</p>
 		<div class="flex items-center gap-3">
 			{#if phase === 'idle' || phase === 'done'}
-				<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={start}>
-					{phase === 'done' ? 'Again' : 'Start'}
-				</button>
+				<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={start}
+					>{phase === 'done' ? 'Again' : 'Start'}</button
+				>
 			{:else}
-				<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={togglePause}>
-					{paused ? 'Resume' : 'Pause'}
-				</button>
+				<button class="btn btn-sm bg-base-100 border-none shadow-none" onclick={togglePause}
+					>{paused ? 'Resume' : 'Pause'}</button
+				>
 			{/if}
 			<button class="text-primary-strong text-sm font-semibold" onclick={onManual}>Edit</button>
 		</div>

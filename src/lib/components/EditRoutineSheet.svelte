@@ -84,10 +84,8 @@
 							onclick={() => {
 								timerMinutes = preset.minutes;
 								timerSeconds = preset.seconds;
-							}}
+							}}>{preset.label}</button
 						>
-							{preset.label}
-						</button>
 					{/each}
 				</div>
 				<div class="flex items-center gap-3">
