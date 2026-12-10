@@ -113,21 +113,23 @@
 					<strong class="text-base-content">{reps}</strong> reps
 					{#if weight > 0}· <strong class="text-base-content">{weight}</strong> {unit}{/if}
 				{:else}
-					<strong class="text-base-content"
-						>{formatSet(
+					<strong class="text-base-content">
+						{formatSet(
 							{ id: '', date: '', reps, seconds, meters, holdSeconds },
 							measure,
 							unitsOf(session.prefs)
-						)}</strong
-					>
+						)}
+					</strong>
 				{/if}
 			</p>
 
 			<div class="flex flex-col gap-1.5">
 				<label
 					class="text-base-content/65 text-xs font-semibold tracking-widest uppercase"
-					for="set-notes">Notes</label
+					for="set-notes"
 				>
+					Notes
+				</label>
 				<input
 					id="set-notes"
 					bind:this={notesInput}
@@ -141,8 +143,10 @@
 			<div class="flex flex-col gap-1.5">
 				<label
 					class="text-base-content/65 text-xs font-semibold tracking-widest uppercase"
-					for="set-date">Date &amp; Time</label
+					for="set-date"
 				>
+					Date &amp; Time
+				</label>
 				<input
 					id="set-date"
 					type="datetime-local"
@@ -158,8 +162,8 @@
 			{/if}
 		{/if}
 
-		<button class="btn btn-primary btn-lg w-full" disabled={!loggable} onclick={record}
-			>Record Set</button
-		>
+		<button class="btn btn-primary btn-lg w-full" disabled={!loggable} onclick={record}>
+			Record Set
+		</button>
 	</div>
 </BottomSheet>

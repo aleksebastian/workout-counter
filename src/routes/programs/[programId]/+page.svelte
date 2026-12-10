@@ -364,8 +364,9 @@
 		stroke="currentColor"
 		stroke-width="3"
 		aria-hidden="true"
-		><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg
 	>
+		<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
 {/snippet}
 
 {#snippet plus(cls: string)}
@@ -412,9 +413,9 @@
 						class="hover:bg-base-300 flex h-11 items-center gap-3 px-4 transition-colors"
 						href="/workout/{entry.workoutId}?from=/programs/{v.source.programId}"
 					>
-						<span class="text-base-content/65 w-4 shrink-0 text-right text-xs tabular-nums"
-							>{i + 1}</span
-						>
+						<span class="text-base-content/65 w-4 shrink-0 text-right text-xs tabular-nums">
+							{i + 1}
+						</span>
 						<span class="min-w-0 flex-1 truncate text-[15px]">{name}</span>
 						{#if v.done[i]}
 							<span class="text-primary-strong flex items-center gap-1 text-sm font-semibold">
@@ -435,9 +436,9 @@
 				]}
 				onclick={() => start(v)}
 			>
-				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-					><path d="M7 4.5v15l12-7.5z" /></svg
-				>
+				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M7 4.5v15l12-7.5z" />
+				</svg>
 				{button.label}
 			</button>
 		</div>
@@ -474,8 +475,10 @@
 		<button
 			class="btn btn-sm bg-base-300 shrink-0 rounded-full border-0"
 			aria-label="Do {v.title} again"
-			onclick={() => start(v, { fresh: true })}>Do again</button
+			onclick={() => start(v, { fresh: true })}
 		>
+			Do again
+		</button>
 	</div>
 {/snippet}
 
@@ -541,16 +544,20 @@
 										class="text-base-content/75 flex h-8 w-8 items-center justify-center disabled:opacity-30 [&>svg]:h-3.5 [&>svg]:w-3.5"
 										aria-label="Fewer sets of {itemName(item, training.lookups)}"
 										disabled={item.targetSets <= 1}
-										onclick={() => stepTargetSets(s, i, -1)}>{@html RemoveIcon}</button
+										onclick={() => stepTargetSets(s, i, -1)}
 									>
-									<span class="min-w-11 text-center text-[13px] font-semibold tabular-nums"
-										>{counted(item.targetSets, 'set')}</span
-									>
+										{@html RemoveIcon}
+									</button>
+									<span class="min-w-11 text-center text-[13px] font-semibold tabular-nums">
+										{counted(item.targetSets, 'set')}
+									</span>
 									<button
 										class="text-base-content/75 flex h-8 w-8 items-center justify-center [&>svg]:h-3.5 [&>svg]:w-3.5"
 										aria-label="More sets of {itemName(item, training.lookups)}"
-										onclick={() => stepTargetSets(s, i, 1)}>{@html AddIcon}</button
+										onclick={() => stepTargetSets(s, i, 1)}
 									>
+										{@html AddIcon}
+									</button>
 								</div>
 							{/if}
 							<button
@@ -565,8 +572,10 @@
 									stroke="currentColor"
 									stroke-width="2"
 									stroke-linecap="round"
-									aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M8 12h8" /></svg
+									aria-hidden="true"
 								>
+									<circle cx="12" cy="12" r="8.5" /><path d="M8 12h8" />
+								</svg>
 							</button>
 						</div>
 					{/snippet}
@@ -613,16 +622,20 @@
 					{#if !isActive && !editing}
 						<button
 							class="btn btn-sm bg-primary/15 text-primary-strong rounded-full border-0"
-							onclick={() => user.setActiveProgram(program.id)}>Make active</button
+							onclick={() => user.setActiveProgram(program.id)}
 						>
+							Make active
+						</button>
 					{/if}
 					<button
 						class={[
 							'btn btn-sm rounded-full border-0 px-4',
 							editing ? 'btn-primary' : 'bg-base-200'
 						]}
-						onclick={() => (editing = !editing)}>{editing ? 'Done' : 'Edit'}</button
+						onclick={() => (editing = !editing)}
 					>
+						{editing ? 'Done' : 'Edit'}
+					</button>
 					<RowMenuButton label="Program options" onclick={() => (showProgramMenu = true)} />
 				</div>
 			</div>
@@ -640,8 +653,9 @@
 					{#if isToday}
 						<span
 							class="bg-primary/15 text-primary-strong ml-1.5 rounded-full px-2 py-0.5 align-[3px] text-[11px] font-bold tracking-wide uppercase"
-							>Today</span
 						>
+							Today
+						</span>
 					{/if}
 				</h2>
 				{#if editing}
@@ -694,8 +708,10 @@
 								stroke-width="1.8"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" /></svg
+								aria-hidden="true"
 							>
+								<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" />
+							</svg>
 						</span>
 						<div>
 							<p class="text-[17px] leading-snug font-bold">Rest day</p>

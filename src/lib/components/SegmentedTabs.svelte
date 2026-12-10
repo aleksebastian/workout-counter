@@ -22,7 +22,9 @@
 			class="tab"
 			class:tab-active={current === id}
 			aria-selected={current === id}
-			onclick={() => onSelect(id)}>{label}</button
+			onclick={() => onSelect(id)}
 		>
+			{label}
+		</button>
 	{/each}
 </div>

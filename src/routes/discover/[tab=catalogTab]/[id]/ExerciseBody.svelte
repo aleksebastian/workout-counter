@@ -20,9 +20,9 @@
 	<h2 class="text-base-content/65 text-xs font-semibold tracking-widest uppercase">Works</h2>
 	<div class="flex flex-wrap gap-1.5">
 		{#each exercise.muscles as muscle, i (i)}
-			<span class="badge {i === 0 ? 'badge-primary badge-soft' : 'badge-ghost'}"
-				>{MUSCLE_LABELS[muscle]}</span
-			>
+			<span class="badge {i === 0 ? 'badge-primary badge-soft' : 'badge-ghost'}">
+				{MUSCLE_LABELS[muscle]}
+			</span>
 		{/each}
 		<span class="badge badge-outline">{EQUIPMENT_LABELS[exercise.equipment]}</span>
 	</div>

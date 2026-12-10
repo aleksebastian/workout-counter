@@ -91,8 +91,10 @@
 						sortKey === key ? 'btn-primary' : 'btn-ghost text-base-content/65'
 					]}
 					aria-pressed={sortKey === key}
-					onclick={() => (sortKey = key)}>{label}</button
+					onclick={() => (sortKey = key)}
 				>
+					{label}
+				</button>
 			{/each}
 		</div>
 
@@ -116,8 +118,9 @@
 						viewBox="0 0 24 24"
 						stroke="currentColor"
 						stroke-width="2.5"
-						><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg
 					>
+						<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+					</svg>
 				</button>
 			{/if}
 		</div>
@@ -148,13 +151,13 @@
 								{#if workout.notes}
 									<p class="text-base-content/65 truncate text-xs">{workout.notes}</p>
 								{/if}
-								<span class="text-base-content/65 text-xs"
-									>{last ? formatDistanceToNow(last, { addSuffix: true }) : 'Never done'}</span
-								>
+								<span class="text-base-content/65 text-xs">
+									{last ? formatDistanceToNow(last, { addSuffix: true }) : 'Never done'}
+								</span>
 							</div>
-							<span class="text-base-content/65 shrink-0 text-xs"
-								>{counted(workout.sets.length, 'set')}</span
-							>
+							<span class="text-base-content/65 shrink-0 text-xs">
+								{counted(workout.sets.length, 'set')}
+							</span>
 							<Chevron />
 						</a>
 						<RowMenuButton label="Options for {workout.name}" onclick={() => openMenu(workout)} />

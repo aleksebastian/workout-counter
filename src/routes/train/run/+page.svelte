@@ -515,12 +515,12 @@
 			</p>
 		</div>
 		<div class="flex w-full max-w-xs flex-col gap-2">
-			<button class="btn btn-primary" onclick={resumeCurrent}
-				>Resume {training.name || 'workout'}</button
-			>
-			<button class="btn btn-ghost" onclick={replaceCurrent}
-				>End it and start {(requested && training.nameOf(requested)) || 'this one'}</button
-			>
+			<button class="btn btn-primary" onclick={resumeCurrent}>
+				Resume {training.name || 'workout'}
+			</button>
+			<button class="btn btn-ghost" onclick={replaceCurrent}>
+				End it and start {(requested && training.nameOf(requested)) || 'this one'}
+			</button>
 		</div>
 	</div>
 {:else if endedEarlier && requested}
@@ -539,9 +539,9 @@
 			{#if endedEarlier.complete}
 				<!-- Finished: a second round is a new workout; nothing to pick up. -->
 				<button class="btn btn-primary" onclick={startOver}>Start again</button>
-				<button class="btn btn-ghost" onclick={() => goto('/', { replaceState: true })}
-					>Not now</button
-				>
+				<button class="btn btn-ghost" onclick={() => goto('/', { replaceState: true })}>
+					Not now
+				</button>
 			{:else}
 				<button class="btn btn-primary" onclick={resumeEnded}>Resume workout</button>
 				<button class="btn btn-ghost" onclick={startOver}>Start over</button>
@@ -616,8 +616,9 @@
 							<div class="flex items-center gap-2">
 								<span
 									class="bg-primary/15 text-primary-strong rounded px-2 py-0.5 text-xs font-semibold"
-									>{currentEntry.groupLabel}</span
 								>
+									{currentEntry.groupLabel}
+								</span>
 								{#if currentEntry.groupProgress}
 									<span class="text-base-content/65 text-xs">
 										{currentEntry.groupProgress.current}/{currentEntry.groupProgress.total}
@@ -749,9 +750,9 @@
 							</p>
 						</div>
 						<!-- Escape hatch: extra sets beyond target are still allowed. -->
-						<button class="btn btn-ghost btn-sm" onclick={() => (recordingExtra = true)}
-							>Add a set</button
-						>
+						<button class="btn btn-ghost btn-sm" onclick={() => (recordingExtra = true)}>
+							Add a set
+						</button>
 					</div>
 				{:else}
 					{#if measure === 'reps'}

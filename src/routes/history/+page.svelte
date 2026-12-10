@@ -224,8 +224,10 @@
 						: cell.future
 							? 'text-base-content/30'
 							: 'text-base-content/65'
-			]}>{cell.day}</span
+			]}
 		>
+			{cell.day}
+		</span>
 	{:else}
 		<span></span>
 	{/if}
@@ -249,30 +251,31 @@
 				<!-- With streaks off in Preferences, the week's training days instead. -->
 				<div class="bg-base-200 rounded-2xl px-2 py-3 text-center">
 					<b class="block text-2xl font-black tabular-nums">{streaksOn ? streak : daysThisWeek}</b>
-					<span class="text-base-content/65 text-xs"
-						>{streaksOn ? 'week streak' : `${plural(daysThisWeek, 'day')} this week`}</span
-					>
+					<span class="text-base-content/65 text-xs">
+						{streaksOn ? 'week streak' : `${plural(daysThisWeek, 'day')} this week`}
+					</span>
 				</div>
 				<div class="bg-base-200 rounded-2xl px-2 py-3 text-center">
-					<b class="block text-lg leading-8 font-black tabular-nums"
-						>{Math.round(totals.volume).toLocaleString('en')}</b
-					>
+					<b class="block text-lg leading-8 font-black tabular-nums">
+						{Math.round(totals.volume).toLocaleString('en')}
+					</b>
 					<span class="text-base-content/65 text-xs">{unit} this week</span>
 				</div>
 				<div class="bg-base-200 rounded-2xl px-2 py-3 text-center">
-					<b class="block text-2xl font-black tabular-nums"
-						>{minutes >= 60
+					<b class="block text-2xl font-black tabular-nums">
+						{minutes >= 60
 							? `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`
-							: minutes}</b
-					>
-					<span class="text-base-content/65 text-xs">{minutes >= 60 ? 'hrs' : 'min'} this week</span
-					>
+							: minutes}
+					</b>
+					<span class="text-base-content/65 text-xs">
+						{minutes >= 60 ? 'hrs' : 'min'} this week
+					</span>
 				</div>
 				{#if showDistance}
 					<div class="bg-base-200 rounded-2xl px-2 py-3 text-center">
-						<b class="block text-2xl font-black tabular-nums"
-							>{fromMeters(totals.meters, session.prefs.distanceUnit)}</b
-						>
+						<b class="block text-2xl font-black tabular-nums">
+							{fromMeters(totals.meters, session.prefs.distanceUnit)}
+						</b>
 						<span class="text-base-content/65 text-xs">{session.prefs.distanceUnit} this week</span>
 					</div>
 				{/if}
@@ -292,15 +295,19 @@
 						type="button"
 						class="btn btn-ghost btn-sm btn-circle"
 						aria-label="Previous month"
-						onclick={() => monthOffset--}>‹</button
+						onclick={() => monthOffset--}
 					>
+						‹
+					</button>
 					<button
 						type="button"
 						class="btn btn-ghost btn-sm btn-circle"
 						aria-label="Next month"
 						disabled={monthOffset >= 0}
-						onclick={() => monthOffset++}>›</button
+						onclick={() => monthOffset++}
 					>
+						›
+					</button>
 				{/if}
 				<button
 					type="button"
@@ -319,8 +326,9 @@
 						stroke="currentColor"
 						stroke-width="2.5"
 						aria-hidden="true"
-						><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg
 					>
+						<path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
 				</button>
 			</div>
 			<div class="mt-3 grid grid-cols-7 gap-y-1.5 text-center">
@@ -361,21 +369,23 @@
 											{#if row.records}
 												<span
 													class="badge badge-xs bg-primary/15 text-primary-strong shrink-0 border-none"
-													>{counted(row.records, 'PR')}</span
 												>
+													{counted(row.records, 'PR')}
+												</span>
 											{/if}
 											{#if stopped}
 												<span
 													class="badge badge-xs bg-base-content/10 text-base-content/70 shrink-0 border-none"
-													>{stopped}</span
 												>
+													{stopped}
+												</span>
 											{/if}
 										</span>
-										<span class="text-base-content/65 truncate text-xs"
-											>{dayLabel(row.at)} · {rowSlot(row.log)}{counted(row.sets, 'set')}{row.volume
+										<span class="text-base-content/65 truncate text-xs">
+											{dayLabel(row.at)} · {rowSlot(row.log)}{counted(row.sets, 'set')}{row.volume
 												? ` · ${weight(row.volume)}`
-												: ''} · {Math.max(1, Math.round(row.durationMs / 60_000))} min</span
-										>
+												: ''} · {Math.max(1, Math.round(row.durationMs / 60_000))} min
+										</span>
 									</span>
 									<Chevron />
 								</a>
@@ -389,8 +399,9 @@
 											<span class="truncate font-semibold">{row.workout.name}</span>
 											<span
 												class="badge badge-xs bg-base-content/10 text-base-content/70 shrink-0 border-none"
-												>{row.sets.length === 1 ? 'single set' : 'single sets'}</span
 											>
+												{row.sets.length === 1 ? 'single set' : 'single sets'}
+											</span>
 										</span>
 										<span class="text-base-content/65 truncate text-xs">{singleMeta(row)}</span>
 									</span>

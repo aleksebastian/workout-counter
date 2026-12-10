@@ -39,8 +39,9 @@
 				<div class="flex items-baseline justify-between gap-3">
 					<h3 class="font-semibold">
 						Version {entry.version}
-						{#if i === 0}<span class="badge badge-primary badge-sm ml-1 align-middle">Latest</span
-							>{/if}
+						{#if i === 0}<span class="badge badge-primary badge-sm ml-1 align-middle">
+								Latest
+							</span>{/if}
 					</h3>
 					<p class="text-base-content/65 text-xs">{formatDate(entry)}</p>
 				</div>
